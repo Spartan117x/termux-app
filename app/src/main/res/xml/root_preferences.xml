@@ -46,4 +46,10 @@
         app:persistent="false"
         app:isPreferenceVisible="false"/>
 
+    <PreferenceScreen
+        app:key="shizuku"
+        app:title="@string/shizuku_preferences_title"
+        app:summary="@string/shizuku_preferences_summary"
+        app:fragment="com.termux.app.fragments.settings.ShizukuPreferencesFragment"/>
+
 </PreferenceScreen>

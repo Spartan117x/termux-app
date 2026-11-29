@@ -209,6 +209,7 @@ final class TermuxInstaller {
                     }
 
                     Logger.logInfo(LOG_TAG, "Bootstrap packages installed successfully.");
+                    com.termux.app.services.ShizukuService.ensurePrefixTools(activity);
                     activity.runOnUiThread(whenDone);
 
                 } catch (final Exception e) {

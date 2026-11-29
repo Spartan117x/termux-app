@@ -2,7 +2,7 @@
 
 <!DOCTYPE resources [
     <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
-    <!ENTITY TERMUX_APP_NAME "Termux">
+    <!ENTITY TERMUX_APP_NAME "Terminal Spartan117x + Shizuku">
     <!ENTITY TERMUX_API_APP_NAME "Termux:API">
     <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
     <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
@@ -220,5 +220,39 @@
 
     <!-- Donate Preference -->
     <string name="donate_preference_title">Donate</string>
+
+    <!-- Shizuku Preferences -->
+    <string name="shizuku_preferences_title">Shizuku</string>
+    <string name="shizuku_preferences_summary">Gestión de Shizuku y rish</string>
+    <string name="shizuku_status_server">Servidor Shizuku</string>
+    <string name="shizuku_status_server_running">En ejecución</string>
+    <string name="shizuku_status_server_stopped">Detenido</string>
+    <string name="shizuku_status_server_not_installed">Shizuku no está instalado</string>
+    <string name="shizuku_status_permission">Permiso concedido</string>
+    <string name="shizuku_status_permission_granted">Concedido</string>
+    <string name="shizuku_status_permission_not_granted">No concedido</string>
+    <string name="shizuku_button_request_permission">Solicitar permiso</string>
+    <string name="shizuku_button_start_server">Iniciar servidor</string>
+    <string name="shizuku_button_stop_server">Detener servidor</string>
+    <string name="shizuku_rish_available">rish disponible (uid 2000)</string>
+    <string name="shizuku_rish_unavailable">rish no disponible</string>
+    <string name="shizuku_info">Shizuku permite ejecutar comandos privilegiados como rish sin root. Créditos: Termux original y Shizuku.</string>
+
+    <!-- All in One Panel -->
+    <string name="all_in_one_title">All in One</string>
+    <string name="all_in_one_battery">Batería</string>
+    <string name="all_in_one_temperature">Temperatura</string>
+    <string name="all_in_one_history">Historial 24h</string>
+    <string name="all_in_one_location">Ubicación</string>
+    <string name="all_in_one_sensors">Sensores</string>
+    <string name="all_in_one_wifi">Wi-Fi</string>
+    <string name="all_in_one_start_ai">Arrancar IAs</string>
+    <string name="all_in_one_stop_ai">Parar IAs</string>
+    <string name="all_in_one_battery_warning">Avisar batería 20%</string>
+    <string name="all_in_one_take_photo">Tomar foto</string>
+    <string name="all_in_one_system_load">Carga del sistema</string>
+    <string name="all_in_one_shizuku_required">Requiere Shizuku</string>
+    <string name="all_in_one_api_not_installed">Termux API Spartan117x no instalada</string>
+    <string name="all_in_one_install_api">Instalar</string>
 
 </resources>

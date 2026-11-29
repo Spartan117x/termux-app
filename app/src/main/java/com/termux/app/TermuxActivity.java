@@ -40,6 +40,7 @@ import com.termux.shared.termux.TermuxConstants;
 import com.termux.shared.termux.TermuxConstants.TERMUX_APP.TERMUX_ACTIVITY;
 import com.termux.app.activities.HelpActivity;
 import com.termux.app.activities.SettingsActivity;
+import com.termux.app.activities.AllInOneActivity;
 import com.termux.shared.settings.preferences.TermuxAppSharedPreferences;
 import com.termux.app.terminal.TermuxSessionsListViewController;
 import com.termux.app.terminal.io.TerminalToolbarViewPager;
@@ -524,6 +525,20 @@ public final class TermuxActivity extends Activity implements ServiceConnection 
         settingsButton.setOnClickListener(v -> {
             startActivity(new Intent(this, SettingsActivity.class));
         });
+
+        View allInOneButton = findViewById(R.id.all_in_one_button);
+        if (allInOneButton != null) {
+            allInOneButton.setOnClickListener(v -> {
+                startActivity(new Intent(this, AllInOneActivity.class));
+            });
+        }
+
+        View topAllInOneButton = findViewById(R.id.top_all_in_one_button);
+        if (topAllInOneButton != null) {
+            topAllInOneButton.setOnClickListener(v -> {
+                startActivity(new Intent(this, AllInOneActivity.class));
+            });
+        }
     }
 
     private void setNewSessionButtonView() {

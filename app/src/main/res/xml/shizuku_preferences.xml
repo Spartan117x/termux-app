@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        android:title="@string/shizuku_preferences_title"
+        android:summary="@string/shizuku_preferences_summary">
+
+        <Preference
+            android:key="shizuku_server_status"
+            android:title="@string/shizuku_status_server"
+            android:selectable="false"
+            android:summary="@string/shizuku_status_server_stopped" />
+
+        <Preference
+            android:key="shizuku_permission_status"
+            android:title="@string/shizuku_status_permission"
+            android:selectable="false"
+            android:summary="@string/shizuku_status_permission_not_granted" />
+
+        <Preference
+            android:key="shizuku_request_permission"
+            android:title="@string/shizuku_button_request_permission" />
+
+        <Preference
+            android:key="shizuku_start_server"
+            android:title="@string/shizuku_button_start_server" />
+
+        <Preference
+            android:key="shizuku_stop_server"
+            android:title="@string/shizuku_button_stop_server" />
+
+        <Preference
+            android:key="shizuku_rish_status"
+            android:title="rish"
+            android:selectable="false"
+            android:summary="@string/shizuku_rish_unavailable" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

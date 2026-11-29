@@ -1231,4 +1231,36 @@ public final class TermuxConstants {
 
     }
 
+    /**
+     * Shizuku constants.
+     */
+    public static final class SHIZUKU {
+
+        /** Shizuku app package name. */
+        public static final String SHIZUKU_PACKAGE_NAME = "moe.shizuku.privileged.api";
+
+        /** rish command (runs as shell user, uid 2000). */
+        public static final String RISH_COMMAND = "rish";
+
+    }
+
+    /**
+     * Termux API Spartan117x constants.
+     */
+    public static final class TERMUX_API_SPARTAN117X {
+
+        /** Termux API Spartan117x app package name (compatible with Termux:API). */
+        public static final String TERMUX_API_SPARTAN117X_PACKAGE_NAME = TERMUX_API_PACKAGE_NAME;
+
+        /** termux-battery-history command. */
+        public static final String CMD_BATTERY_HISTORY = "termux-battery-history";
+
+        /** termux-salud command (batería, RAM y estado de servidores 8080, 8081, 8082). */
+        public static final String CMD_SALUD = "termux-salud";
+
+        /** Servidores de IAs que se verifican con termux-salud. */
+        public static final int[] AI_SERVER_PORTS = {8080, 8081, 8082};
+
+    }
+
 }

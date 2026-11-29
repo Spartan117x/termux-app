@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Encabezado -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/all_in_one_title"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:paddingBottom="12dp" />
+
+        <!-- Tarjeta de batería y temperatura -->
+        <LinearLayout
+            android:id="@+id/battery_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_battery"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/battery_level_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="-%"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/temperature_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_temperature"
+                android:textSize="16sp" />
+
+            <com.termux.app.views.BatteryHistoryView
+                android:id="@+id/battery_history_graph"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_history"
+                android:textSize="12sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <!-- Tarjeta de ubicación, sensores y wifi -->
+        <LinearLayout
+            android:id="@+id/sensors_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_location"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/location_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="--" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/all_in_one_sensors"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/sensors_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="--" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/all_in_one_wifi"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/wifi_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="--" />
+        </LinearLayout>
+
+        <!-- Botones grandes -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/start_ai_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_start_ai"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/stop_ai_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_stop_ai"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/battery_warning_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_battery_warning"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/take_photo_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_take_photo" />
+        </LinearLayout>
+
+        <!-- Tarjeta de carga del sistema (solo si Shizuku prendido) -->
+        <LinearLayout
+            android:id="@+id/system_load_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_system_load"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/system_load_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="--"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Aviso de API no instalada -->
+        <LinearLayout
+            android:id="@+id/api_warning_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_warning_background"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_api_not_installed"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/install_api_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/all_in_one_install_api"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- Aviso de Shizuku requerido -->
+        <TextView
+            android:id="@+id/shizuku_required_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/all_in_one_shizuku_required"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</ScrollView>

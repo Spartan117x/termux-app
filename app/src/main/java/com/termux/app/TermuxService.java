@@ -115,10 +115,30 @@ public final class TermuxService extends Service implements TermuxTask.TermuxTas
 
     private static final String LOG_TAG = "TermuxService";
 
+    private android.content.BroadcastReceiver mBatteryHistoryReceiver;
+
     @Override
     public void onCreate() {
         Logger.logVerbose(LOG_TAG, "onCreate");
         runStartForeground();
+        com.termux.app.services.ShizukuService.startRishBridge(this);
+        registerBatteryHistoryReceiver();
+    }
+
+    private void registerBatteryHistoryReceiver() {
+        mBatteryHistoryReceiver = new android.content.BroadcastReceiver() {
+            @Override
+            public void onReceive(android.content.Context context, Intent intent) {
+                if (intent != null && intent.hasExtra(android.os.BatteryManager.EXTRA_LEVEL)) {
+                    int level = intent.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1);
+                    int scale = intent.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, -1);
+                    if (level >= 0 && scale > 0) {
+                        com.termux.app.views.BatteryHistoryView.recordSample(context, level * 100 / scale);
+                    }
+                }
+            }
+        };
+        registerReceiver(mBatteryHistoryReceiver, new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED));
     }
 
     @SuppressLint("Wakelock")
@@ -149,6 +169,14 @@ public final class TermuxService extends Service implements TermuxTask.TermuxTas
                     Logger.logDebug(LOG_TAG, "ACTION_SERVICE_EXECUTE intent received");
                     actionServiceExecute(intent);
                     break;
+                case "com.termux.service_api":
+                    Logger.logDebug(LOG_TAG, "Forwarding com.termux.service_api to Termux:API");
+                    Intent apiIntent = new Intent();
+                    apiIntent.setClassName(TermuxConstants.TERMUX_API_PACKAGE_NAME,
+                        TermuxConstants.TERMUX_API_PACKAGE_NAME + ".TermuxApiReceiver");
+                    apiIntent.replaceExtras(intent);
+                    sendBroadcast(apiIntent);
+                    break;
                 default:
                     Logger.logError(LOG_TAG, "Invalid action: \"" + action + "\"");
                     break;
@@ -163,6 +191,14 @@ public final class TermuxService extends Service implements TermuxTask.TermuxTas
     @Override
     public void onDestroy() {
         Logger.logVerbose(LOG_TAG, "onDestroy");
+        if (mBatteryHistoryReceiver != null) {
+            try {
+                unregisterReceiver(mBatteryHistoryReceiver);
+            } catch (IllegalArgumentException ignored) {
+            }
+            mBatteryHistoryReceiver = null;
+        }
+        com.termux.app.services.ShizukuService.stopRishBridge();
 
         TermuxShellUtils.clearTermuxTMPDIR(true);
 
