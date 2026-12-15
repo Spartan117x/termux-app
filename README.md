@@ -1,12 +1,13 @@
-# Terminal Spartan117x + Shizuku
+# Termux Spartan117x + Boot + Shizuku
 
-Fork de [Termux](https://github.com/termux/termux-app) (`0.118.0-spartan117x`, `versionCode 146`, `minSdk 24` / Android 7+) mantenido por **Spartan117x**, conservando el paquete `com.termux` para compatibilidad con [Termux:API](https://github.com/Spartan117x/termux-api), Termux:Boot y Termux:Widget.
+Fork de [Termux](https://github.com/termux/termux-app) (`0.118.0-spartan117x`, `versionCode 147`, `minSdk 24` / Android 7+) mantenido por **Spartan117x**, conservando el paquete `com.termux` para compatibilidad con [Termux:API](https://github.com/Spartan117x/termux-api), Termux:Boot y Termux:Widget.
 
 ## Novedades del fork
 
 - **Integracion con Shizuku y `rish` (uid 2000 sin root)**:
   - Seccion **Ajustes > Shizuku** para ver el estado del servidor, estado del permiso, solicitar autorizacion y abrir Shizuku.
   - Instalacion automatica de `$PREFIX/bin/rish` y `$PREFIX/tmp` desde la primera ejecucion.
+- **Boot integrado**: al prender el telefono y desbloquearlo, la terminal ejecuta sola los scripts ejecutables de `~/.termux/boot/` en segundo plano, sin app companera tipo Termux:Boot.
 - **Panel All in One**:
   - Boton **All in One** en la barra superior de la terminal y en el menu lateral.
   - Monitoreo en vivo de bateria, temperatura, grafica de historial de 24 horas (con tope de 288 muestras / 24h), ubicacion (`fused`, red y GPS), sensores y Wi-Fi.
